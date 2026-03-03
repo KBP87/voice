@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support – VoicePunjab</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#f9fafb,#eef2ff);margin:0;padding:34px 18px;color:#111827}
+    .wrap{max-width:900px;margin:0 auto}
+    .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .nav a{text-decoration:none;color:#6b7280;font-weight:700;padding:8px 10px;border-radius:10px}
+    .nav a:hover{background:rgba(255,255,255,0.7);color:#111827}
+    .card{background:rgba(255,255,255,0.9);border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+    h1{margin:0 0 8px}
+    .muted{color:#6b7280;font-size:14px;line-height:1.6}
+    input, textarea{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;font-size:14px;outline:none;background:#fff}
+    textarea{min-height:140px;resize:vertical}
+    input:focus, textarea:focus{border-color:rgba(79,70,229,0.55);box-shadow:0 0 0 4px rgba(79,70,229,0.12)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid #e5e7eb;cursor:pointer;font-weight:800;background:#4f46e5;color:#fff}
+    .btn:hover{background:#4338ca}
+    .ok{color:#065f46;font-weight:800;margin-top:10px}
+    .err{color:#b00020;font-weight:800;margin-top:10px}
+    footer{margin-top:16px;color:#6b7280;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div style="font-weight:900;">VoicePunjab</div>
+      <div>
+        <a href="/index.html">Home</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/about.html">About</a>
+        <a href="/support.html">Support</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>Support</h1>
+      <div class="muted">
+        Send a support request. This message is saved in the app database so you can review it later.
+        (Later you can connect this to email or a ticket system.)
+      </div>
+
+      <div style="margin-top:12px;">
+        <label style="font-weight:800;">Your email (optional)</label>
+        <input id="email" placeholder="you@example.com" />
+      </div>
+
+      <div style="margin-top:12px;">
+        <label style="font-weight:800;">Subject</label>
+        <input id="subject" placeholder="Login issue / Voice issue / Billing question..." />
+      </div>
+
+      <div style="margin-top:12px;">
+        <label style="font-weight:800;">Message</label>
+        <textarea id="message" placeholder="Describe the issue and what you tried..."></textarea>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button class="btn" id="sendBtn">Send Support Request</button>
+      </div>
+
+      <div id="status"></div>
+
+      <footer>© <span id="y"></span> VoicePunjab · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent=new Date().getFullYear();
+    const status = document.getElementById("status");
+    const btn = document.getElementById("sendBtn");
+
+    btn.addEventListener("click", async () => {
+      status.textContent = "";
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!subject || !message) {
+        status.className = "err";
+        status.textContent = "Subject and message are required.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try {
+        const res = await fetch("/api/support", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, subject, message })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed");
+
+        status.className = "ok";
+        status.textContent = "Sent ✅ Thank you!";
+
+        document.getElementById("subject").value = "";
+        document.getElementById("message").value = "";
+      } catch (e) {
+        status.className = "err";
+        status.textContent = e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Support Request";
+      }
+    });
+  </script>
+</body>
+</html>

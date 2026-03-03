@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — VoicePunjab</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#f9fafb 0%,#eef2ff 100%);margin:0;padding:28px 16px;color:#111827;}
+    .wrap{max-width:900px;margin:0 auto;}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #e5e7eb;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.04);margin-bottom:22px;}
+    .nav a{text-decoration:none;color:#6b7280;font-weight:800;font-size:13px;}
+    .nav a:hover{color:#111827;}
+    .left{display:flex;align-items:center;gap:10px;}
+    .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 6px 14px rgba(79,70,229,.25);}
+    .brand{font-weight:900;letter-spacing:-.02em;}
+    .card{background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.06);}
+    h1{margin:0 0 8px;font-size:26px;letter-spacing:-.02em;}
+    p{color:#374151;line-height:1.6;margin:10px 0;}
+    .muted{color:#6b7280;font-size:13px;}
+    .footer{margin-top:18px;color:#6b7280;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .footer a{color:#6b7280;text-decoration:none;font-weight:800;}
+    .footer a:hover{color:#111827;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="left"><div class="dot"></div><div class="brand">VoicePunjab</div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="/index.html">Home</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Support</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>About VoicePunjab</h1>
+      <p class="muted">A simple, secure Punjabi text-to-speech web app with free testing and account limits.</p>
+
+      <p><b>What it is:</b> VoicePunjab helps you generate Punjabi MP3 voice from Gurmukhi text. You can also type Punjabi in English (phonetic), convert it to Gurmukhi, then generate audio.</p>
+
+      <p><b>Who it’s for:</b> Creators, students, teachers, businesses, and anyone who needs Punjabi voice output for learning, scripts, voiceovers, reels, or accessibility.</p>
+
+      <p><b>How it works (high-level):</b> The app sends your text to a cloud text-to-speech service to generate audio. Usage limits are enforced server-side to prevent abuse and control costs.</p>
+
+      <p><b>Roadmap:</b> Pricing plans and payments (Stripe) will be added after deployment testing is stable. The goal is a clean, reliable Punjabi voice platform.</p>
+
+      <p class="muted">Questions? Visit the Support page.</p>
+    </div>
+
+    <div class="footer">
+      <div>© <span id="yr"></span> VoicePunjab</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/contact.html">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body>
+</html>

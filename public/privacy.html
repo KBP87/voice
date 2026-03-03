@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy – VoicePunjab</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#f9fafb,#eef2ff);margin:0;padding:34px 18px;color:#111827}
+    .wrap{max-width:900px;margin:0 auto}
+    .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .nav a{text-decoration:none;color:#6b7280;font-weight:700;padding:8px 10px;border-radius:10px}
+    .nav a:hover{background:rgba(255,255,255,0.7);color:#111827}
+    .card{background:rgba(255,255,255,0.9);border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+    h1{margin:0 0 8px}
+    .muted{color:#6b7280;font-size:14px;line-height:1.65}
+    ul{margin:10px 0 0;padding-left:18px;color:#374151;line-height:1.6}
+    footer{margin-top:16px;color:#6b7280;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div style="font-weight:900;">VoicePunjab</div>
+      <div>
+        <a href="/index.html">Home</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/about.html">About</a>
+        <a href="/support.html">Support</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <div class="muted">Last updated: <b><span id="d"></span></b></div>
+
+      <h3 style="margin:16px 0 6px;">What we collect</h3>
+      <ul>
+        <li><b>Account info:</b> email and password hash (we do not store plain passwords).</li>
+        <li><b>Usage info:</b> daily character totals to enforce limits.</li>
+        <li><b>Cookies:</b> session cookie for login and a device cookie for guest limiting.</li>
+        <li><b>Support messages:</b> if you submit the Support form.</li>
+      </ul>
+
+      <h3 style="margin:16px 0 6px;">Text you enter</h3>
+      <div class="muted">
+        Text you submit is processed to generate speech. We do not intentionally publish your text.
+        (In production, avoid entering sensitive personal data.)
+      </div>
+
+      <h3 style="margin:16px 0 6px;">Third-party services</h3>
+      <div class="muted">
+        Speech generation uses a third-party text-to-speech provider (Google Cloud Text-to-Speech).
+      </div>
+
+      <h3 style="margin:16px 0 6px;">Contact</h3>
+      <div class="muted">
+        Questions? Use the <a href="/support.html">Support</a> page or email support@yourdomain.com.
+      </div>
+
+      <footer>© <span id="y"></span> VoicePunjab · <a href="/terms.html">Terms</a></footer>
+    </div>
+  </div>
+  <script>
+    document.getElementById("y").textContent=new Date().getFullYear();
+    document.getElementById("d").textContent=new Date().toISOString().slice(0,10);
+  </script>
+</body>
+</html>
